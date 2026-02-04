@@ -4,6 +4,9 @@
 //!
 //! このクレートはws2812-pioを大いに参考にしています。
 
+use pio_core::Program as CoreProgram;
+use pio::pio_asm;
+
 use cortex_m::prelude::_embedded_hal_timer_CountDown;
 use rp235x_hal::{
     fugit::{ExtU32, HertzU32},
@@ -43,7 +46,7 @@ where
         const FREQ: HertzU32 = HertzU32::kHz(800);
 
         // PIOに入れるプログラム
-        let program = pio_proc::pio_asm!(
+        let program = pio_asm!(
             ".side_set 1",
             ".define public T1 2",
             ".define public T2 5",
@@ -58,7 +61,7 @@ where
             ".wrap",
         );
 
-        let installed = pio.install(&program.program).unwrap();
+	let installed = pio.install(&CoreProgram::from(program.program)).unwrap();
 
         // 周波数の計算
         let bit_freq = FREQ * CYCLES_PER_BIT;
