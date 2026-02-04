@@ -1,6 +1,6 @@
 [package]
 name = "ws2812-rp235x"
-version = "0.1.1"
+version = "0.2.0"
 edition = "2024"
 license = "MIT OR Apache-2.0"
 authors = ["Kirby0717 <niconicoyusei@gmail.com>"]
@@ -11,9 +11,10 @@ categories = ["embedded"]
 
 [dependencies]
 cortex-m = "0.7"
-rp235x-hal = "0.3"
+rp235x-hal = "0.4"
 smart-leds-trait = "0.3"
-pio-proc = "0.2"
-pio = "0.2"
+pio-core = "0.3"
+pio-proc = "0.3"
+pio = "0.3"
 nb = "1"
 
